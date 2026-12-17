@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "NiceCheck – meilleur coup",
+  "version": "0.4.0",
+  "description": "Analyse locale avec Stockfish de la position affichée sur Chess.com (contre l'ordinateur et en analyse uniquement).",
+  "permissions": ["storage", "activeTab"],
+  "action": {
+    "default_title": "NiceCheck",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chess.com/play/computer*",
+        "https://www.chess.com/analysis*"
+      ],
+      "js": [
+        "config.js",
+        "selectors.js",
+        "board.js",
+        "chess.js",
+        "overlay.js",
+        "panel.js",
+        "engine-client.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["engine.html"],
+      "matches": ["https://www.chess.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
