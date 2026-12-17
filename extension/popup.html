@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>NiceCheck</title>
+  <style>
+    body {
+      width: 280px; margin: 0; padding: 12px 14px 14px;
+      font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #eeeded; background: #262421;
+    }
+    h1 { font-size: 15px; margin: 0 0 10px; }
+    .status {
+      padding: 6px 8px; border-radius: 6px; margin-bottom: 12px;
+      background: #3c3a37; font-size: 12px;
+    }
+    .status.on { background: #3d5a26; }
+    .status.warn { background: #6b4d1f; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; }
+    label { cursor: pointer; }
+    input[type="checkbox"] { width: 16px; height: 16px; accent-color: #81b64c; cursor: pointer; }
+    input[type="range"] { width: 100%; accent-color: #81b64c; }
+    .depth-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .hint { color: #9a9894; font-size: 11px; margin: 2px 0 0; }
+    .note { color: #9a9894; font-size: 11px; margin-top: 12px; border-top: 1px solid #3c3a37; padding-top: 8px; }
+    kbd {
+      font: 11px ui-monospace, Consolas, monospace; background: #3c3a37;
+      padding: 1px 4px; border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <h1>NiceCheck – meilleur coup</h1>
+  <div class="status" id="status">…</div>
+
+  <div class="row">
+    <label for="enabled">Activer l'extension</label>
+    <input type="checkbox" id="enabled">
+  </div>
+
+  <div class="row">
+    <label for="depth">Profondeur d'analyse</label>
+    <span class="depth-value" id="depthValue"></span>
+  </div>
+  <input type="range" id="depth">
+  <p class="hint">Plus c'est profond, plus c'est précis… et plus c'est lent.</p>
+
+  <div class="note">
+    Fonctionne uniquement contre l'ordinateur (<code>/play/computer</code>) et sur
+    l'échiquier d'analyse (<code>/analysis</code>), jamais en partie contre un joueur.
+    Tout est calculé localement, rien n'est envoyé.<br>
+    <kbd>Alt</kbd>+<kbd>N</kbd> : masquer / afficher le panneau.
+  </div>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
